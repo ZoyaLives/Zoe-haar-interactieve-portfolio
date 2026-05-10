@@ -1,0 +1,577 @@
+import React, { useState } from 'react';
+import { ChevronRight, ArrowDown, X } from 'lucide-react';
+
+export default function ZoeJourneyWaldorfEnhanced() {
+  const [currentPage, setCurrentPage] = useState('home');
+  const [selectedBusiness, setSelectedBusiness] = useState(null);
+  const [showSintJanskruidDetail, setShowSintJanskruidDetail] = useState(false);
+
+  const businesses = [
+    {
+      id: 'zangles',
+      title: 'Zangles.online',
+      period: '2025 – Heden',
+      icon: '🎵',
+      tagline: 'Muziekles met liefde',
+      description: 'Online muziekles praktijk. Custom website gebouwd met liefde voor pedagogie. Liedjes, ritmes, kindgerechte lessen. Combineert muziek expertise + pedagogisch design.',
+      tech: ['Webdesign', 'E-commerce', 'Reserveringssysteem', 'Inhoudsbeheer'],
+      achievement: 'Live business, studenten vol vreugde',
+      color: 'from-amber-100 to-orange-100',
+      images: '🎼📚🎹',
+      details: [
+        '30-60 minuten lessen',
+        'Gepersonaliseerde lesplannen',
+        'Zangtechniek + liedjes',
+        'Auditietraining',
+        'Online scheduling'
+      ]
+    },
+    {
+      id: 'keltsaso',
+      title: 'Keltsaso – Zeezout',
+      period: '2025 – Heden',
+      icon: '🌍',
+      tagline: 'Eerlijke internationale handel',
+      description: 'Trade route Frankrijk → Servië. Premium zeezout met liefde. Sourcing, certificering, partnerships. Gebouwd op vertrouwen, transparantie en kwaliteit.',
+      tech: ['Zakelijke partnerschappen', 'Leveringsketen', 'Productontwerp', 'Financiën'],
+      achievement: 'Live, retailers embracing quality',
+      color: 'from-slate-200 to-cyan-100',
+      images: '⚖️🌊🏺',
+      details: [
+        'Frankrijk → Servië trade',
+        'Keltisch zeezout',
+        'Retailer partnerships',
+        'Internationale regelgeving',
+        'Premium positioning'
+      ]
+    },
+    {
+      id: 'zonnebloei',
+      title: 'Zonnebloei Kinderopvang',
+      period: '2022 – 2024',
+      icon: '🏢',
+      tagline: 'Mede-oprichter eerste lokatie',
+      description: 'Mede-oprichter van eerste Zonnebloei lokatie (natuureducatie KDV). Van scouting naar volwaardig bedrijf. Team opgebouwd, operationele systems ontworpen, budget beheerd. Co-founders breidden later uit naar lokatie 2 & 3.',
+      tech: ['Startup', 'Team', 'Operations', 'Pedagogy'],
+      achievement: '1e lokatie: 0 → 30+ kinderen',
+      color: 'from-lime-100 to-emerald-100',
+      images: '🌳👶🍂',
+      details: [
+        'Mede-oprichter eerste lokatie',
+        'Van scouting naar operationeel',
+        'Team opgebouwd & getraind',
+        'Operationele systemen ontworpen',
+        'Pedagogische programma\'s (Waldorf)',
+        'Co-founders: lokatie 2 & 3'
+      ]
+    },
+    {
+      id: 'sintjanskruid',
+      title: 'Sint Janskruid Olie',
+      period: '2020 – 2023',
+      icon: '🌿',
+      tagline: 'Traditioneel bereid, digitaal aangeboden',
+      description: 'Website & webshop. Traditionele Sint Janskruid olie van Nederlandse heidevelden. Retailers, masseurs, natuurwinkel. Kwaliteit en compliance.',
+      tech: ['Elementor', 'E-commerce', 'Productfotografie', 'Zakelijke partnerschappen'],
+      achievement: 'Succesvolle online + offline sales',
+      color: 'from-yellow-100 to-amber-100',
+      images: '🌿🫙🧴',
+      details: [
+        'Website gebouwd (Elementor)',
+        'E-commerce instellingen',
+        'Product photography',
+        'B2B retailer relations',
+        'Sint Jansfeest geplukt'
+      ],
+      expandable: true
+    }
+  ];
+
+  const timeline = [
+    { year: '2010-2011', event: 'Radio Almelo - Journalistiek', icon: '📻' },
+    { year: '2011-2015', event: 'Muziekant - Go Go Kill Band', icon: '🎵' },
+    { year: '2015-2016', event: 'Hospitality & Events', icon: '🍽️' },
+    { year: '2018-2019', event: 'Sint Michael Pedagogisch', icon: '🌍' },
+    { year: '2020-2023', event: 'Sint Janskruid Website', icon: '🌿' },
+    { year: '2021-2022', event: 'Robeco - Remote Team', icon: '💼' },
+    { year: '2022-2024', event: 'Zonnebloei - Mede-oprichter 1e lokatie', icon: '🌳' },
+    { year: '2025+', event: 'Zangles + Keltsaso', icon: '🚀' }
+  ];
+
+  const skills = [
+    { name: 'Product Vision', icon: '🎯', example: 'Sint Janskruid → Market positioning' },
+    { name: 'Website Building', icon: '🌐', example: 'Elementor expert' },
+    { name: 'Pedagogisch Design', icon: '🌱', example: 'Waldorf-inspired' },
+    { name: 'Teamleiding', icon: '👥', example: '3 KDV vestigingen' },
+    { name: 'Bedrijfsvoering', icon: '📊', example: '0→30+ kinderen' },
+    { name: 'E-commerce', icon: '🛍️', example: 'Retailer networks' },
+    { name: 'Boekhouding', icon: '💰', example: 'KOR, ZZP, cross-border' },
+    { name: 'Zakelijke partnerschappen', icon: '🤝', example: 'Masseurs, winkel' },
+    { name: 'Creativiteit', icon: '✨', example: 'Brand, content' },
+    { name: 'Problem-solving', icon: '🔧', example: 'Crisis = growth' }
+  ];
+
+  const OrganicButton = ({ children, onClick, variant = 'primary' }) => {
+    const colors = {
+      primary: 'fill-amber-600 hover:fill-amber-700',
+      secondary: 'fill-slate-400 hover:fill-slate-500',
+      success: 'fill-emerald-600 hover:fill-emerald-700'
+    };
+
+    return (
+      <button
+        onClick={onClick}
+        className="relative group transition-transform hover:scale-105"
+      >
+        <svg
+          width="200"
+          height="60"
+          viewBox="0 0 200 60"
+          className={`${colors[variant]} drop-shadow-lg transition-all`}
+          style={{ filter: 'drop-shadow(0 4px 12px rgba(0,0,0,0.1))' }}
+        >
+          <path d="M 20 15 Q 10 10, 20 5 Q 40 0, 60 5 Q 80 8, 100 5 Q 120 2, 140 8 Q 160 15, 170 20 Q 180 25, 180 35 Q 185 45, 175 50 Q 155 58, 130 55 Q 100 60, 70 58 Q 40 60, 20 50 Q 5 45, 8 35 Q 10 25, 20 15 Z" />
+        </svg>
+        <span className="absolute inset-0 flex items-center justify-center text-white font-waldorf font-semibold text-sm">
+          {children}
+        </span>
+      </button>
+    );
+  };
+
+  return (
+    <div className="min-h-screen" style={{
+      background: 'linear-gradient(135deg, #f5ede0 0%, #e8dcc8 25%, #ddd0bf 50%, #f5ede0 75%, #e8dcc8 100%)',
+      backgroundAttachment: 'fixed'
+    }}>
+      <div className="fixed inset-0 pointer-events-none overflow-hidden opacity-20">
+        <div className="absolute top-10 left-5 text-6xl">🍂</div>
+        <div className="absolute top-32 right-10 text-5xl">🌿</div>
+        <div className="absolute bottom-20 left-1/4 text-4xl">🍃</div>
+        <div className="absolute bottom-10 right-1/3 text-5xl">🌾</div>
+      </div>
+
+      <div className="relative z-10">
+        {/* Home Page */}
+        {currentPage === 'home' && (
+          <div className="min-h-screen flex items-center justify-center px-4 py-20">
+            <div className="max-w-2xl text-center">
+              <style jsx>{`
+                @import url('https://fonts.googleapis.com/css2?family=Dosis:wght@400;600;700&display=swap');
+                
+                .font-waldorf {
+                  font-family: 'Dosis', 'Trebuchet MS', sans-serif;
+                  letter-spacing: 0.5px;
+                }
+                
+                .text-waldorf-h1 {
+                  font-family: 'Dosis', sans-serif;
+                  font-size: 3.5rem;
+                  font-weight: 700;
+                  color: #8b6f47;
+                  line-height: 1.2;
+                }
+                
+                .text-waldorf-h2 {
+                  font-family: 'Dosis', sans-serif;
+                  font-size: 2rem;
+                  font-weight: 600;
+                  color: #a0826d;
+                }
+                
+                .text-waldorf-body {
+                  font-family: 'Dosis', sans-serif;
+                  color: #7a6d5f;
+                  line-height: 1.8;
+                }
+              `}</style>
+
+              <div className="mb-8 animate-fade-in">
+                <h1 className="text-waldorf-h1 mb-3">Zoë's Reis</h1>
+                <p className="text-2xl" style={{ color: '#a0826d', fontFamily: 'Dosis' }}>
+                  Pedagoog • Onderneemster • Creatief
+                </p>
+              </div>
+
+              <p className="text-lg text-waldorf-body mb-12 leading-relaxed max-w-xl mx-auto">
+                Acht jaar kinderopvang. Vier levende bedrijven. Vier websites gebouwd. <br />
+                <span style={{ color: '#c19a6b' }}>Met liefde voor kinderen, kwaliteit en groei.</span>
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-8 justify-center mb-12">
+                <div onClick={() => setCurrentPage('journey')} className="flex justify-center">
+                  <OrganicButton variant="primary">
+                    Ontdek Mijn Reis →
+                  </OrganicButton>
+                </div>
+                <div onClick={() => setCurrentPage('skills')} className="flex justify-center">
+                  <OrganicButton variant="secondary">
+                    Mijn Vaardigheden
+                  </OrganicButton>
+                </div>
+              </div>
+
+              <div className="animate-bounce pt-8">
+                <ArrowDown size={32} style={{ color: '#a0826d', margin: '0 auto' }} />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Journey Page */}
+        {currentPage === 'journey' && (
+          <div className="min-h-screen p-6 md:p-12 max-w-6xl mx-auto py-20">
+            <button
+              onClick={() => setCurrentPage('home')}
+              className="mb-8 transition hover:opacity-70"
+              style={{ color: '#8b6f47', fontFamily: 'Dosis', fontSize: '1.1rem' }}
+            >
+              ← Terug
+            </button>
+
+            <h2 className="text-waldorf-h2 mb-2">Mijn Vier Ondernemingen</h2>
+            <p style={{ color: '#a0826d', fontFamily: 'Dosis' }} className="mb-12">
+              Vier bedrijven. Allemaal actief. Allemaal met liefde gebouwd.
+            </p>
+
+            <div className="grid md:grid-cols-2 gap-8 mb-16">
+              {businesses.map((business, idx) => (
+                <div key={business.id}>
+                  <div
+                    onClick={() => setSelectedBusiness(business.id)}
+                    className="group cursor-pointer transition-transform hover:scale-105 active:opacity-75"
+                    style={{ userSelect: 'none' }}
+                  >
+                    <svg width="100%" height="300" viewBox="0 0 300 300" className="mb-4">
+                      <defs>
+                        <linearGradient id={`grad-${business.id}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stopColor={business.color.split(' ')[0] === 'from-amber-100' ? '#fef3c7' : 
+                                                         business.color.split(' ')[0] === 'from-slate-200' ? '#e2e8f0' :
+                                                         business.color.split(' ')[0] === 'from-lime-100' ? '#f0fdf4' : '#fef9e7'} />
+                          <stop offset="100%" stopColor={business.color.split(' ')[1] === 'to-orange-100' ? '#fed7aa' :
+                                                          business.color.split(' ')[1] === 'to-cyan-100' ? '#cffafe' :
+                                                          business.color.split(' ')[1] === 'to-emerald-100' ? '#dcfce7' : '#fef08a'} />
+                        </linearGradient>
+                      </defs>
+                      
+                      <path
+                        d="M 50 80 Q 20 40, 50 20 Q 90 5, 120 15 Q 150 8, 170 30 Q 190 50, 185 80 Q 195 110, 170 140 Q 150 160, 120 155 Q 80 165, 60 140 Q 30 120, 40 90 Z"
+                        fill={`url(#grad-${business.id})`}
+                        opacity="0.8"
+                        className="group-hover:opacity-100 transition"
+                      />
+                    </svg>
+
+                    <div className="text-center">
+                      <div className="text-5xl mb-2">{business.icon}</div>
+                      <h3 className="text-waldorf-h2 mb-1">{business.title}</h3>
+                      <p style={{ color: '#a0826d', fontFamily: 'Dosis', fontSize: '0.9rem' }} className="mb-2">
+                        {business.period}
+                      </p>
+                      <p style={{ color: '#c19a6b', fontFamily: 'Dosis' }} className="font-semibold text-sm">
+                        {business.tagline}
+                      </p>
+                      <div className="text-3xl mt-3 opacity-60">{business.images}</div>
+                    </div>
+                  </div>
+
+                  {/* Sint Janskruid Expansion */}
+                  {business.id === 'sintjanskruid' && (
+                    <button
+                      onClick={() => setShowSintJanskruidDetail(!showSintJanskruidDetail)}
+                      className="w-full mt-4 py-2 rounded-lg transition"
+                      style={{ backgroundColor: '#e8dcc8', color: '#8b6f47', fontFamily: 'Dosis', fontWeight: '600' }}
+                    >
+                      {showSintJanskruidDetail ? '▼ Details sluiten' : '▶ Ambachtelijke verhaal'}
+                    </button>
+                  )}
+
+                  {business.id === 'sintjanskruid' && showSintJanskruidDetail && (
+                    <div className="mt-4 rounded-2xl p-6" style={{ backgroundColor: '#f5ede0', border: '2px solid #e8dcc8' }}>
+                      <h4 className="text-waldorf-h2 mb-4">Sint Janskruid Olie - Familie Project</h4>
+                      
+                      {/* Product & Family Story */}
+                      <div className="grid md:grid-cols-2 gap-4 mb-6">
+                        <div className="text-center">
+                          <div className="text-6xl mb-3">🌿</div>
+                          <p style={{ color: '#8b6f47', fontFamily: 'Dosis', fontSize: '1.1rem' }} className="font-semibold">
+                            Hand geplukt op Sint Jansfeest
+                          </p>
+                          <p style={{ color: '#a0826d', fontFamily: 'Dosis', fontSize: '0.9rem' }} className="mt-2">
+                            Van Nederlandse heide, traditionele wijze
+                          </p>
+                        </div>
+
+                        <div className="text-center">
+                          <div className="text-6xl mb-3">👨‍👩‍👧‍👦</div>
+                          <p style={{ color: '#8b6f47', fontFamily: 'Dosis', fontSize: '1.1rem' }} className="font-semibold">
+                            Familie bedrijf
+                          </p>
+                          <p style={{ color: '#a0826d', fontFamily: 'Dosis', fontSize: '0.9rem' }} className="mt-2">
+                            Met liefde voor kwaliteit
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Properties */}
+                      <div className="bg-white rounded-xl p-4 mb-4" style={{ backgroundColor: '#fefbf3', border: '1px solid #e8dcc8' }}>
+                        <h5 style={{ color: '#8b6f47', fontFamily: 'Dosis', fontWeight: 'bold' }} className="mb-3">
+                          Eigenschappen Sint Janskruid:
+                        </h5>
+                        <ul style={{ color: '#a0826d', fontFamily: 'Dosis', fontSize: '0.95rem' }} className="space-y-2">
+                          <li>✓ Anti-depressivum (steunt gemoedstoestand)</li>
+                          <li>✓ Wondgenezing & huidherstel</li>
+                          <li>✓ Massage olie voor spieren</li>
+                          <li>✓ Bacteriedodend & schimmeldodend</li>
+                          <li>✓ Stimuleert lymfeklieren</li>
+                        </ul>
+                      </div>
+
+                      {/* Skills Demonstrated */}
+                      <div className="bg-white rounded-xl p-4" style={{ backgroundColor: '#fefbf3', border: '1px solid #e8dcc8' }}>
+                        <h5 style={{ color: '#8b6f47', fontFamily: 'Dosis', fontWeight: 'bold' }} className="mb-3">
+                          Skills bewezen:
+                        </h5>
+                        <div className="flex flex-wrap gap-2">
+                          {['Webdesign', 'E-commerce', 'Productfotografie', 'Regulatory', 'Zakelijke partnerschappen', 'Marketing', 'Family Biz'].map((skill, i) => (
+                            <span
+                              key={i}
+                              style={{ backgroundColor: '#e8dcc8', color: '#8b6f47' }}
+                              className="px-3 py-1 rounded-full text-sm font-waldorf"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* The Story */}
+                      <p style={{ color: '#7a6d5f', fontFamily: 'Dosis', marginTop: '1rem', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                        <strong>Het ambacht:</strong> Sint Janskruid wordt op het Sint Jansfeest (rond 21 juni) handmatig geplukt van de Nederlandse heide. Dezelfde manier waarop het al decennia gedaan wordt. De olie wordt bereid volgens familietradities. Niet industrieel, niet groot-schaal. Kwaliteit boven kwantiteit.
+                      </p>
+
+                      <p style={{ color: '#7a6d5f', fontFamily: 'Dosis', marginTop: '1rem', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                        <strong>Mijn rol:</strong> Website gebouwd (Elementor), product fiche's geschreven, GS1 registratie, retailer partnerships opgebouwd (masseurs, natuurcosmetica winkels), marketing content, boekhouding. Alles terwijl twee kleine dochters thuis waren (2,5 terwijl hoogzwanger en twee kleintjes thuis 1,3 jaar). Dit project bewijst: ik kan product, tech, business, en liefde voor kwaliteit combineren.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Timeline */}
+            <div className="mt-20">
+              <h3 className="text-waldorf-h2 mb-8">Volledige Tijdlijn</h3>
+              <div className="space-y-6">
+                {timeline.map((item, i) => (
+                  <div key={i} className="flex items-start gap-6 opacity-animation" style={{ animationDelay: `${i * 0.1}s` }}>
+                    <span className="text-3xl flex-shrink-0">{item.icon}</span>
+                    <div>
+                      <span className="font-waldorf font-bold" style={{ color: '#8b6f47', fontSize: '1.1rem' }}>
+                        {item.year}
+                      </span>
+                      <p className="text-waldorf-body text-lg">{item.event}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Skills Page */}
+        {currentPage === 'skills' && (
+          <div className="min-h-screen p-6 md:p-12 max-w-6xl mx-auto py-20">
+            <button
+              onClick={() => setCurrentPage('home')}
+              className="mb-8 transition hover:opacity-70"
+              style={{ color: '#8b6f47', fontFamily: 'Dosis', fontSize: '1.1rem' }}
+            >
+              ← Terug
+            </button>
+
+            <h2 className="text-waldorf-h2 mb-2">Mijn Vaardigheden</h2>
+            <p style={{ color: '#a0826d', fontFamily: 'Dosis' }} className="mb-12">
+              Bewezen door vier actieve bedrijven
+            </p>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-16">
+              {skills.map((skill, i) => (
+                <div key={i} className="group hover:scale-110 transition">
+                  <svg width="120" height="120" viewBox="0 0 120 120" className="mx-auto">
+                    <defs>
+                      <linearGradient id={`skill-grad-${i}`} x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#e8dcc8" />
+                        <stop offset="100%" stopColor="#d4c5b0" />
+                      </linearGradient>
+                    </defs>
+                    
+                    <ellipse cx="60" cy="60" rx="50" ry="55" fill={`url(#skill-grad-${i})`} opacity="0.7" />
+                    <path d="M 40 35 Q 25 45, 35 65 Q 20 75, 40 85 Q 55 95, 75 90 Q 90 88, 95 70 Q 98 50, 85 40 Q 70 25, 50 30 Z" 
+                      fill="#f5ede0" opacity="0.5" />
+                    
+                    <text x="60" y="45" textAnchor="middle" fontSize="24">{skill.icon}</text>
+                    <text x="60" y="80" textAnchor="middle" fontSize="11" fontFamily="Dosis" fontWeight="600" fill="#8b6f47">
+                      {skill.name.split(' ')[0]}
+                    </text>
+                    {skill.name.split(' ')[1] && (
+                      <text x="60" y="93" textAnchor="middle" fontSize="11" fontFamily="Dosis" fontWeight="600" fill="#8b6f47">
+                        {skill.name.split(' ')[1]}
+                      </text>
+                    )}
+                  </svg>
+                  <p style={{ color: '#a0826d', fontFamily: 'Dosis', fontSize: '0.85rem', textAlign: 'center', marginTop: '0.5rem' }} className="opacity-0 group-hover:opacity-100 transition">
+                    {skill.example}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Contact */}
+            <div className="text-center py-12">
+              <h3 className="text-waldorf-h2 mb-4">Klaar voor SDB?</h3>
+              <p className="text-waldorf-body mb-8 max-w-xl mx-auto">
+                Dit is hoe ik denk. Dit is wat ik graag doe. Met liefde voor kwaliteit en impact.
+              </p>
+              
+              <div className="mb-8">
+                <p className="text-waldorf-body mb-4 font-semibold" style={{ color: '#8b6f47' }}>Mijn live websites:</p>
+                <div className="flex flex-col gap-2 max-w-md mx-auto">
+                  <a href="https://www.zangles.online" target="_blank" rel="noopener noreferrer" 
+                    className="text-sm hover:underline transition" style={{ color: '#c19a6b', fontFamily: 'Dosis' }}>
+                    🎵 Zangles.online – Online muziekles (2025)
+                  </a>
+                  <a href="https://www.spelendenwijs.nl" target="_blank" rel="noopener noreferrer"
+                    className="text-sm hover:underline transition" style={{ color: '#c19a6b', fontFamily: 'Dosis' }}>
+                    🧑‍💼 Spelendenwijs.nl – ZZP platform voor pedagogisch medewerkers
+                  </a>
+                  <a href="https://www.kinderopvangzonnebloei.nl" target="_blank" rel="noopener noreferrer"
+                    className="text-sm hover:underline transition" style={{ color: '#c19a6b', fontFamily: 'Dosis' }}>
+                    🌳 Zonnebloei.nl – Mede-oprichter 1e lokatie (2022-2024)
+                  </a>
+                </div>
+              </div>
+              
+              <a href="mailto:zoezingt@hotmail.com" className="flex justify-center">
+                <OrganicButton variant="success">
+                  Kom in contact
+                </OrganicButton>
+              </a>
+            </div>
+          </div>
+        )}
+
+        {/* Modal */}
+        {selectedBusiness && (
+          <div
+            className="fixed inset-0 flex items-center justify-center p-4 z-50 backdrop-blur overflow-y-auto"
+            style={{ backgroundColor: 'rgba(0,0,0,0.3)' }}
+            onClick={() => setSelectedBusiness(null)}
+          >
+            <div
+              className="rounded-3xl p-8 max-w-2xl w-full shadow-2xl my-8"
+              style={{ backgroundColor: '#f5ede0', borderRadius: '40px' }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex justify-between items-start mb-6">
+                <div>
+                  <h3 className="text-waldorf-h2">{businesses.find(b => b.id === selectedBusiness)?.title}</h3>
+                  <p style={{ color: '#a0826d', fontFamily: 'Dosis' }}>
+                    {businesses.find(b => b.id === selectedBusiness)?.period}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setSelectedBusiness(null)}
+                  className="transition hover:opacity-60"
+                >
+                  <X size={24} color="#8b6f47" />
+                </button>
+              </div>
+
+              <p className="text-waldorf-body text-lg mb-6 leading-relaxed">
+                {businesses.find(b => b.id === selectedBusiness)?.description}
+              </p>
+
+              <div className="mb-6">
+                <h4 className="font-waldorf font-semibold mb-3" style={{ color: '#8b6f47' }}>Details</h4>
+                <div className="space-y-2">
+                  {businesses.find(b => b.id === selectedBusiness)?.details.map((detail, i) => (
+                    <p key={i} style={{ color: '#7a6d5f', fontFamily: 'Dosis' }}>
+                      • {detail}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mb-6">
+                <h4 className="font-waldorf font-semibold mb-3" style={{ color: '#8b6f47' }}>Vaardigheden</h4>
+                <div className="flex flex-wrap gap-2">
+                  {businesses.find(b => b.id === selectedBusiness)?.tech.map((t, i) => (
+                    <span
+                      key={i}
+                      className="px-4 py-2 rounded-full text-sm font-waldorf"
+                      style={{ backgroundColor: '#e8dcc8', color: '#8b6f47' }}
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div
+                className="rounded-2xl p-4"
+                style={{ backgroundColor: '#e8dcc8', color: '#8b6f47', fontFamily: 'Dosis' }}
+              >
+                ✓ {businesses.find(b => b.id === selectedBusiness)?.achievement}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <style jsx>{`
+        @keyframes fade-in {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+          animation: fade-in 0.8s ease-out forwards;
+        }
+
+        .animate-bounce {
+          animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
+        }
+
+        .opacity-animation {
+          animation: fade-in 0.6s ease-out forwards;
+        }
+
+        .text-waldorf-h1 {
+          font-family: 'Dosis', sans-serif;
+          font-size: 3.5rem;
+          font-weight: 700;
+          color: #8b6f47;
+          line-height: 1.2;
+        }
+
+        .text-waldorf-h2 {
+          font-family: 'Dosis', sans-serif;
+          font-size: 2rem;
+          font-weight: 600;
+          color: #a0826d;
+        }
+
+        .text-waldorf-body {
+          font-family: 'Dosis', sans-serif;
+          color: #7a6d5f;
+        }
+      `}</style>
+    </div>
+  );
+}
